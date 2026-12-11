@@ -1,0 +1,200 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    background-color: #eef5f0;
+    color: #1b2a22;
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Row 1: Full-width title above the two-column grid */
+header {
+    border-bottom: 2px solid #1a1a2e;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+}
+
+h1, h2 {
+    color: #14532d;
+    margin-top: 0;
+}
+
+header p {
+    margin: 0.25rem 0 0 0;
+    color: #374151;
+}
+
+/* Mobile-first (< 768px): Stacked layout */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.panel {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border: 1px solid #b7cfc0;
+    border-radius: 6px;
+}
+
+/* Vertical form alignment across all screen sizes */
+#loot-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.55rem;
+    font-size: 1rem;
+    border: 1px solid #666666;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #1b2a22;
+}
+
+button {
+    background-color: #166534;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background-color: #2e2e52;
+}
+
+button:disabled {
+    background-color: #9ca3af;
+    color: #1b2a22;
+    cursor: not-allowed;
+}
+
+.split-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+/* Visually distinct secondary/reset control */
+#reset-all-btn {
+    background-color: #ffffff;
+    color: #991b1b;
+    border: 2px solid #991b1b;
+}
+
+#reset-all-btn:hover:not(:disabled) {
+    background-color: #fef2f2;
+    color: #7f1d1d;
+}
+
+.status-message {
+    color: #b00020;
+    font-weight: bold;
+    min-height: 1.5rem;
+    margin: 0.5rem 0;
+}
+
+.status-message.success {
+    color: #166534;
+}
+
+#noLootMessage {
+    color: #374151;
+    font-style: italic;
+    margin: 0 0 1rem 0;
+}
+
+#lootRows {
+    display: contents;
+}
+
+.loot-table {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.loot-header {
+    font-weight: 600;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 0.25rem;
+}
+
+.loot-row {
+    display: contents;
+}
+
+.loot-cell {
+    padding: 0.25rem 0;
+}
+
+.loot-cell button {
+    width: 100%;
+    background-color: #991b1b;
+    color: #ffffff;
+    font-size: 0.875rem;
+    padding: 0.35rem 0.5rem;
+}
+
+.loot-cell button:hover:not(:disabled) {
+    background-color: #7f1d1d;
+}
+
+.total-row {
+    border-top: 1px solid #cccccc;
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.split-results {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+}
+
+.split-results p {
+    margin: 0.25rem 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Breakpoint at 768px and wider: 2-column grid, 4 horizontal rows */
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+
+    .reflection {
+        grid-column: span 2;
+    }
+}
