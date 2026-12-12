@@ -1,7 +1,6 @@
-// Single localStorage key for the entire application state object
+// One localStorage key for the entire application state object
 const STORAGE_KEY = "lootSplitterState";
 
-// External server configuration (firstnameLastname format must match route and payload)
 const SERVER_BASE_URL = "https://goldtop.hopto.org";
 const STUDENT_ID = "adinaNurlanova";
 
@@ -80,7 +79,7 @@ function isValidServerState(state) {
     return true;
 }
 
-// Serializes current state into a single JSON object and stores it to localStorage
+// Serializes current state into a single JSON object and stores it in localStorage
 function saveState() {
     const stateToSave = {
         lootArray: lootInventory,
@@ -195,7 +194,7 @@ function addLoot() {
         validationMessage.textContent = "Error: Loot name cannot be empty.";
         return;
     }
-
+// Zero is allowed for free/found items, but negative or non-finite values are rejected
     if (rawValue === "" || !Number.isFinite(itemValue) || itemValue < 0) {
         validationMessage.textContent = "Error: Loot value must be a valid number of 0.00 or more.";
         return;
@@ -210,7 +209,7 @@ function addLoot() {
         validationMessage.textContent = "Error: Quantity must be a whole number of 1 or more.";
         return;
     }
-
+// Store each item as a plain object literal with name, value, and quantity
     lootInventory.push({
         name: itemName,
         value: itemValue,
