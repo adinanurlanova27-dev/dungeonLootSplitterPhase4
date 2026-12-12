@@ -99,7 +99,7 @@
                 <strong>Application state vs. localStorage and server sync:</strong> <code>lootInventory</code> and <code>partySize</code> hold the live in-memory state, <code>localStorage</code> persists a JSON snapshot under <code>lootSplitterState</code>, and the external server stores synchronized state per <code>studentId</code> without replacing in-memory authority or local persistence.
             </p>
             <p>
-                <strong>Mutation, persistence, external sync, and rendering boundaries:</strong> Local mutations follow <em>Mutate &rarr; Save (local) &rarr; updateUI()</em>. <code>syncToServer()</code> sends the current state via <code>POST</code> without mutating state, calling <code>saveState()</code>, or calling <code>updateUI()</code>. <code>loadFromServer()</code> fetches via <code>GET</code> and follows <em>Fetch &rarr; Validate &rarr; Assign &rarr; Save (local) &rarr; updateUI()</em>.
+                <strong>Mutation, persistence, external sync, and rendering boundaries:</strong> Local mutations follow <em>Mutate &rarr; Save (local) &rarr; updateUI()</em>. <code>syncToServer()</code> sends the current state via <code>POST</code> without mutating state, calling <code>saveState()</code>, or calling <code>updateUI()</code>. <code>loadFromServer()</code> fetches through <code>GET</code> and follows <em>Fetch &rarr; Validate &rarr; Assign &rarr; Save (local) &rarr; updateUI()</em>.
             </p>
             <p>
                 <strong>Centralized rendering and validation:</strong> <code>updateUI()</code> remains dedicated to totals, dynamic rows, button gating, and visibility, while validation checks run before any state or storage mutation occurs.
